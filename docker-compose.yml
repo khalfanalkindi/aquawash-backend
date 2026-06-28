@@ -1,0 +1,42 @@
+# Local full stack: MySQL + API (optional — for testing Docker before Railway)
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: aquawash
+      MYSQL_USER: aquawash
+      MYSQL_PASSWORD: aquawash123
+      MYSQL_ROOT_PASSWORD: rootsecret
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-prootsecret"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      DEBUG: "True"
+      SECRET_KEY: local-docker-secret
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      DB_NAME: aquawash
+      DB_USER: aquawash
+      DB_PASSWORD: aquawash123
+      DB_HOST: db
+      DB_PORT: "3306"
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+      SEED_DEMO: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

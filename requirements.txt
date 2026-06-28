@@ -5,3 +5,4 @@ django-cors-headers>=4.9,<5
 python-dotenv>=1.2,<2
 pymysql>=1.2,<2
 cryptography>=49,<50
+gunicorn>=23,<24
