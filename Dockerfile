@@ -15,6 +15,8 @@ RUN pip install -r requirements.txt
 
 COPY . .
 
+RUN python manage.py collectstatic --noinput
+
 RUN chmod +x docker-entrypoint.sh
 
 EXPOSE 8000
